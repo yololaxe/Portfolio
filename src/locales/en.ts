@@ -128,9 +128,9 @@ export const en = {
       socials: "Social Hub (News)"
     },
     renblood: {
-      subtitle: "The ultimate Minecraft MMORPG",
+      subtitle: "A semi-roleplay Minecraft kingdom",
       desc: "Dive into a persistent universe where every decision counts. Discover the lore, RPG mechanics and the development progress of my community game.",
-      button: "Discover Renblood \u2192"
+      button: "Discover Renblood →"
     }
   },
   hobbiesProjects: {
@@ -145,7 +145,7 @@ export const en = {
       renblood: {
         role: "Game Designer & Developer",
         shortDesc: "A living universe, written and coded from scratch.",
-        longDesc: "Renblood is not just a simple Minecraft server, it is a complex medieval-fantasy world where kings and dragons reign. Developed since 2021 by a team of 4 people, this project is the result of colossal work on several fronts:\n\n- Game design and writing: Design of all social, political and economic plots for an immersive survival.\n- Technical development: Evolution of the server from 1.12.2 to 1.20.1, with exclusive mods.\n- Web infrastructure: Creation of a dedicated website linked to the game.\n- World building: Monumental map of 10,000x8,000 blocks, custom sculpted.",
+        longDesc: "Renblood is a medieval-fantasy semi-roleplay Minecraft world developed since April 2021. Players shape their story through professions, quests and interactions.\n\n- World building: a custom WorldPainter map, towns, roads, lore and a rulebook.\n- Development: migration from Minecraft 1.16.5 to 1.20.1, Java mods, NPCs, quests and economy systems.\n- Web interface: React website, Django API, characters, talent trees, map and administration.\n- Teamwork: nine contributors credited in the document, alongside the alpha testers.\n\nThe complete page includes the history, gameplay systems, team and all 23 pages of the source document.",
         link1: "Watch V2 teaser",
         link2: "V3 Website"
       },

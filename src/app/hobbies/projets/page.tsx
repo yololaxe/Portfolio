@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -17,7 +18,7 @@ type ProjectType = {
 const projectsData: ProjectType[] = [
   { 
     id: "renblood",
-    year: "2021 - 2027+", 
+    year: "2021 — 2026",
     title: "Renblood : l'épopée médiévale-fantastique", 
     tags: ["Game Design", "Java", "Architecture", "World Building", "Web"],
     links: [
@@ -139,6 +140,8 @@ export default function ProjetsPage() {
                   <div className="text-slate-300 font-tech text-lg leading-relaxed whitespace-pre-wrap mb-8">
                     {t.hobbiesProjects.projects[selectedProject.id].longDesc}
                   </div>
+
+                  {selectedProject.id === "renblood" && <Link href="/hobbies/renblood" className="mb-8 inline-block border-b border-orange-400 pb-2 text-orange-300">{t.hobbiesHome.renblood.button}</Link>}
 
                   <div className="flex flex-wrap gap-2 mb-8">
                     {selectedProject.tags.map((tag: string) => (

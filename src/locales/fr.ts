@@ -27,7 +27,7 @@ export const fr = {
             title: "Développeur Application FullStack",
             org: "Montpellier Méditerranée Métropole",
             date: "6 mois, Actuel",
-            desc: "Développement d'une application de gestion de données de pilotage pour le Pôle Energie. Refonte de l'application « Maisons pour Tous » : modernisation, UX, et nouvelles fonctionnalités."
+            desc: "Développement d'une application de gestion de données de pilotage pour le Pôle Energie de la métropole."
         },
         exp2: {
             title: "Développeur application FullStack (Android)",
@@ -128,9 +128,9 @@ export const fr = {
       socials: "Hub Social (Actus)"
     },
     renblood: {
-      subtitle: "Le MMORPG Minecraft ultime",
+      subtitle: "Un royaume Minecraft semi-RP",
       desc: "Plongez dans un univers persistant où chaque décision compte. Découvrez le lore, les mécaniques RPG et l'avancement du développement de mon jeu communautaire.",
-      button: "Découvrir Renblood \u2192"
+      button: "Découvrir Renblood →"
     }
   },
   hobbiesProjects: {
@@ -145,7 +145,7 @@ export const fr = {
       renblood: {
         role: "Game Designer & Développeur",
         shortDesc: "Un univers vivant, écrit et codé de A à Z.",
-        longDesc: "Renblood n'est pas qu'un simple serveur Minecraft, c'est un monde médiéval-fantastique complexe où les rois et les dragons règnent. Développé depuis 2021 par une équipe de 4 personnes, ce projet est le fruit d'un travail colossal sur plusieurs fronts :\n\n- Game design et écriture : Conception de l'intégralité des intrigues sociales, politiques et économiques pour une survie immersive.\n- Développement technique : Évolution du serveur de 1.12.2 à 1.20.1, avec des mods exclusifs.\n- Infrastructure web : Création d'un site web dédié lié au jeu.\n- World building : Carte monumentale de 10 000x8 000 blocs, sculptée sur mesure.",
+        longDesc: "Renblood est un univers Minecraft semi-RP médiéval-fantastique développé depuis avril 2021. Les joueurs construisent leur histoire à travers les métiers, les quêtes et leurs interactions.\n\n- Création du monde : carte personnalisée avec WorldPainter, villes, routes, lore et recueil de règles.\n- Développement : passage de Minecraft 1.16.5 à 1.20.1, mods Java et systèmes de PNJ, de quêtes et d’économie.\n- Interface web : site React, API Django, personnages, arbres de talents, carte et administration.\n- Travail collectif : neuf contributeurs crédités dans le dossier, accompagnés des testeurs de l’alpha.\n\nLa page complète rassemble l’histoire, les systèmes de jeu, l’équipe et les 23 pages du dossier source.",
         link1: "Voir le teaser V2",
         link2: "Site V3"
       },

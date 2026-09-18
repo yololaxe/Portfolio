@@ -1,9 +1,12 @@
 "use client";
 
 import { useLanguage } from "./LanguageProvider";
+import { usePathname } from "next/navigation";
 
 export default function LanguageToggle() {
   const { lang, setLang } = useLanguage();
+  const pathname = usePathname();
+  if (pathname === "/contact" || pathname.startsWith("/pro") || pathname.startsWith("/hobbies")) return null;
 
   return (
     <div className="fixed top-4 right-4 z-50 flex items-center gap-1.5 p-1 rounded-full bg-slate-900/80 border border-slate-700 backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.5)]">

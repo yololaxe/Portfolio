@@ -9,7 +9,7 @@ export default function HobbiesLayout({
     <div className="relative min-h-screen bg-[#0a0a0a]">
       <HobbiesNavBar />
       {/* Container principal avec du padding top pour ne pas passer sous la nav */}
-      <div className="pt-24">
+      <div>
         {children}
       </div>
     </div>

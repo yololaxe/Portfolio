@@ -392,14 +392,6 @@ export default function ProHome() {
           </div>
         </div>
 
-        <div className="pt-12 border-t border-slate-800/50 text-center">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-300 transition-colors group">
-            <div className="w-8 h-8 rounded-full bg-slate-800/50 border border-slate-700 flex items-center justify-center group-hover:-translate-x-1 transition-transform">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            </div>
-            {t.pro.footer}
-          </Link>
-        </div>
       </main>
     </div>
   );
