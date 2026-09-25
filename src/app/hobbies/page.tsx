@@ -151,19 +151,19 @@ export default function HobbiesHome() {
         >
           <div className="relative w-full rounded-3xl overflow-hidden border border-orange-500/30 bg-[#111] group block">
             {/* Même image que la page Renblood avec le même filtre */}
-            <div className="absolute inset-0 bg-[url('/renblood-bg.jpg')] bg-cover bg-center opacity-30 mix-blend-luminosity grayscale group-hover:grayscale-[50%] group-hover:opacity-40 transition-all duration-1000"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent"></div>
-            <div className="absolute inset-0 bg-red-900/10 mix-blend-overlay"></div>
+            <div className="absolute inset-0 bg-[url('/renblood/village.webp')] bg-cover bg-center opacity-45 saturate-[.7] transition-all duration-1000 group-hover:scale-105 group-hover:opacity-60"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#211815] via-[#211815]/85 to-[#211815]/20"></div>
+            <div className="absolute inset-0 bg-[#8f3828]/15 mix-blend-color"></div>
             
             <div className="relative z-10 p-8 sm:p-16 flex flex-col items-center text-center">
               <h2 className="text-4xl sm:text-5xl font-gaming font-bold text-white mb-4 tracking-widest drop-shadow-lg">RENBLOOD</h2>
-              <p className="text-red-400 font-tech text-xl sm:text-2xl font-bold uppercase tracking-widest mb-8">{t.hobbiesHome.renblood.subtitle}</p>
-              <p className="text-slate-300 font-tech text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+              <p className="text-[#e6b18d] font-tech text-xl sm:text-2xl font-bold uppercase tracking-widest mb-8">{t.hobbiesHome.renblood.subtitle}</p>
+              <p className="text-stone-200 font-tech text-lg max-w-2xl mx-auto leading-relaxed mb-10">
                 {t.hobbiesHome.renblood.desc}
               </p>
               <Link 
                 href="/hobbies/renblood"
-                className="inline-flex items-center gap-3 px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-tech font-bold text-lg uppercase tracking-widest rounded transition-colors shadow-[0_0_20px_rgba(220,38,38,0.5)]"
+                className="inline-flex items-center gap-3 rounded-full border border-[#e6b18d]/70 bg-[#a44029] px-6 py-3 text-white font-tech font-bold text-lg uppercase tracking-widest transition-colors hover:bg-[#c45137] shadow-[0_0_20px_rgba(164,64,41,0.35)]"
               >
                 {t.hobbiesHome.renblood.button}
               </Link>

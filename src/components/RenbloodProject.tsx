@@ -25,10 +25,14 @@ export default function RenbloodProject({ personal = false }: { personal?: boole
       <div className={styles.heroShade} />
       <div className={styles.heroContent}>
         <Link className={styles.breadcrumb} href={personal ? "/hobbies/projets" : "/pro/realisations"}>← {fr ? personal ? "Projets personnels" : "Réalisations" : personal ? "Personal projects" : "Selected work"}</Link>
+        <nav className={styles.viewSwitch} aria-label={fr ? "Choisir une lecture de Renblood" : "Choose a Renblood perspective"}>
+          <Link className={personal ? styles.activeView : ""} href="/hobbies/renblood"><span>01</span>{fr ? "Univers & communauté" : "World & community"}</Link>
+          <Link className={!personal ? styles.activeView : ""} href="/pro/realisations/renblood-ecosystem"><span>02</span>{fr ? "Architecture & développement" : "Architecture & development"}</Link>
+        </nav>
         <p className={styles.eyebrow}>{fr ? personal ? "Un monde collectif · Depuis 2021" : "Étude de projet · Développement & game design" : personal ? "A shared world · Since 2021" : "Case study · Development & game design"}</p>
         <h1>Renblood<span>{fr ? personal ? "Un royaume.\nNos histoires." : "Tout un monde\nà connecter." : personal ? "One kingdom.\nOur stories." : "A whole world\nto connect."}</span></h1>
         <p className={styles.heroIntro}>{fr ? personal ? "D’une aventure entre amis à un univers médiéval-fantastique : construire, incarner un personnage et écrire la suite ensemble." : "Relier Minecraft, une application web et des systèmes de jeu sur mesure pour donner vie à un serveur semi-RP." : personal ? "From an adventure with friends to a medieval-fantasy world: build, play a character and write the next chapter together." : "Connecting Minecraft, a web application and custom gameplay systems to bring a semi-roleplay server to life."}</p>
-        <a className={styles.heroLink} href="#vision">{fr ? "Découvrir le projet" : "Explore the project"} <span>↓</span></a>
+        <a className={styles.heroLink} href="#vision">{fr ? personal ? "Entrer dans le royaume" : "Voir mon rôle dans le projet" : personal ? "Enter the kingdom" : "See my role in the project"} <span>↓</span></a>
       </div>
       <span className={styles.imageCaption}>{fr ? "Dans le royaume de Renblood" : "Inside the kingdom of Renblood"} / Minecraft</span>
     </header>
