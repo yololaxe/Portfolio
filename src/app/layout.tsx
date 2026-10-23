@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
-import BackgroundEffectWrapper from "@/components/BackgroundEffectWrapper";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 const geistSans = Geist({
@@ -37,9 +36,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${rajdhani.variable}`}>
-      <body className="bg-slate-950 text-slate-100 font-sans min-h-screen relative" suppressHydrationWarning>
+      <body className="font-sans min-h-screen relative" suppressHydrationWarning>
         <LanguageProvider>
-          <BackgroundEffectWrapper />
           <main className="relative z-10 min-h-screen">{children}</main>
         </LanguageProvider>
       </body>

@@ -12,8 +12,8 @@ export default function SpaceHeader({ personal = false, live = false }: { person
   const fr = lang === "fr";
   const items = personal
     ? [["/hobbies", fr ? "Présentation" : "Overview"], ["/hobbies/projets", fr ? "Projets" : "Projects"], ["/hobbies/renblood", "Renblood"], ["/hobbies/reseaux", fr ? "Réseaux" : "Socials"], ["/contact", "Contact"]]
-    : [["/pro", fr ? "Présentation" : "Overview"], ["/pro/realisations", fr ? "Réalisations" : "Work"], ["/contact", "Contact"]];
-  return <header className={`space-header ${personal ? "space-header-personal" : ""}`}>
+    : [["/pro", fr ? "Présentation" : "Overview"], ["/pro/realisations", fr ? "Réalisations" : "Work"], ["/experiences", fr ? "Parcours" : "Background"], ["/entreprise", "Services"], ["/cv", "CV"], ["/contact", "Contact"]];
+  return <header className={`space-header space-header-editorial ${personal ? "space-header-personal" : ""}`}>
     {live && <a className="space-live" href="https://www.twitch.tv/yololaxe" target="_blank" rel="noreferrer">● Yololaxe — {fr ? "En direct sur Twitch" : "Live on Twitch"} ↗</a>}
     <div className="space-header-inner">
       <Link className="space-brand" href={personal ? "/hobbies" : "/pro"}>{personal ? "Yololaxe" : "Alban Moragny"}<small>{fr ? personal ? "Univers personnel" : "Portfolio professionnel" : personal ? "Personal world" : "Professional portfolio"}</small></Link>

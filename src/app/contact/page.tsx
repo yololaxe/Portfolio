@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import SpaceHeader from "@/components/SpaceHeader";
+import { KineticTitle } from "@/components/PrintMotion";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const email = "amoragny@gmail.com";
@@ -26,8 +27,8 @@ export default function Contact() {
     try { await navigator.clipboard.writeText(email); setStatus(fr ? "Adresse e-mail copiée." : "Email address copied."); }
     catch { setStatus(fr ? "Sélectionnez l’adresse affichée pour la copier : amoragny@gmail.com" : "Select the displayed address to copy it: amoragny@gmail.com"); }
   }
-  return <><SpaceHeader /><div className="contact-page">
-    <div className="contact-intro"><p className="contact-kicker">{fr ? "Un projet, une question, une rencontre" : "A project, a question, a conversation"}</p><h1>{fr ? "Parlons de votre projet." : "Let’s talk about your project."}</h1><p>{fr ? "Développement web, API, outils internes, automatisation ou data : expliquez-moi votre besoin et ce que vous souhaitez construire." : "Web development, APIs, internal tools, automation or data: tell me what you need and what you want to build."}</p></div>
+  return <><SpaceHeader /><div id="top" className="contact-page">
+    <div className="contact-intro"><p className="contact-kicker">{fr ? "Un projet, une question, une rencontre" : "A project, a question, a conversation"}</p><KineticTitle lines={fr ? ["UN PETIT", "MOT ?"] : ["DROP ME", "A LINE."]} /><p>{fr ? "Développement web, API, outils internes, automatisation ou data : expliquez-moi votre besoin et ce que vous souhaitez construire." : "Web development, APIs, internal tools, automation or data: tell me what you need and what you want to build."}</p></div>
     <div className="contact-columns"><form onSubmit={prepare} className="contact-form">
       <h2>{fr ? "Préparer votre message" : "Prepare your message"}</h2>
       <label htmlFor="contact-name">{fr ? "Votre nom" : "Your name"}</label><input id="contact-name" name="name" autoComplete="name" required maxLength={120} value={name} onChange={event => setName(event.target.value)} />

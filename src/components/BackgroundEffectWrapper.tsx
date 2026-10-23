@@ -9,7 +9,7 @@ export default function BackgroundEffectWrapper() {
 
   // On clean le canvas si on est sur la page hobbies pour éviter qu'il persiste
   useEffect(() => {
-    if (pathname?.startsWith("/hobbies")) {
+    if (pathname?.startsWith("/hobbies") || pathname === "/pro") {
       const canvas = document.getElementById("finisher-canvas");
       if (canvas) {
         canvas.style.display = "none";
@@ -22,7 +22,7 @@ export default function BackgroundEffectWrapper() {
     }
   }, [pathname]);
 
-  if (pathname?.startsWith("/hobbies")) {
+  if (pathname?.startsWith("/hobbies") || pathname === "/pro") {
     return null;
   }
 

@@ -1,0 +1,29 @@
+.intro { max-width:1280px; margin:auto; padding:35px 48px 65px; }
+.back,.label,.read { font:11px/1.7 var(--font-geist-mono),monospace; }
+.back { display:inline-block; border-bottom:1px solid; padding-bottom:5px; }
+.label { margin-top:40px; color:var(--accent); }
+.composition { display:grid; grid-template-columns:1.2fr 1fr; gap:50px; align-items:center; }
+.composition h1 { font-size:clamp(55px,7.6vw,100px); margin-top:30px; }
+.description { font-size:18px; line-height:1.7; max-width:480px; margin:30px 0; }
+.read { display:inline-block; padding:10px 0; border-bottom:1px solid; }
+.art { padding:28px; background:#e1dccb; margin-top:35px; }
+.art img { width:100%; height:320px; object-fit:contain; }
+.art span { display:block; margin-top:20px; font:10px/1.8 var(--font-geist-mono),monospace; }
+.agency .art { background:#fcf9ee; border-top:6px solid var(--accent); border-bottom:2px dashed #22231e70; rotate:3deg; }
+.energy .composition { grid-template-columns:1fr; gap:25px; }
+.energy .composition>div:first-child { display:grid; grid-template-columns:1.4fr 1fr; gap:0 45px; align-items:end; }
+.energy .composition h1 { grid-row:span 2; }
+.energy .read { width:fit-content; }
+.energy .art { margin-top:0; padding:35px 60px; background:#dde0d2; }
+.energy .art img { height:auto; max-height:440px; }
+.wild .art { background:#dce0cf; border-radius:50% 50% 2px 2px; padding:60px 35px 25px; }
+.wild .art img { mix-blend-mode:multiply; }
+.dialog { padding:0; border:1px solid #22231e; background:#f1eedf; color:#22231e; width:min(1200px,94vw); max-height:94svh; }
+.dialog::backdrop { background:#22231ed9; }
+.dialog>div { padding:20px; }
+.dialog button { display:block; margin-left:auto; padding:10px 20px; border:1px solid; font-size:13px; }
+.dialog img { object-fit:contain; width:100%; height:auto; max-height:74svh; margin-top:12px; }
+.dialog p { font-size:12px; margin-top:12px; }
+@media(max-width:900px) { .intro { padding-inline:28px; } .composition { gap:25px; } .art { padding:15px; } .art img { height:240px; } .composition h1 { font-size:7.5vw; } .energy .composition>div:first-child { display:block; } }
+@media(max-width:600px) { .intro { padding:25px 22px 45px; } .composition { grid-template-columns:1fr; } .composition h1 { font-size:12vw; } .description { font-size:16px; } .art { margin:15px 8px 0; } .energy .art { padding:20px; } .label { font-size:10px; margin-top:28px; } }
+@media(prefers-reduced-motion:reduce) { .intro * { animation:none!important; transition:none!important; } }

@@ -6,7 +6,7 @@ export default function HobbiesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen bg-[#0a0a0a]">
+    <div className="relative min-h-screen bg-[#eee9d8]">
       <HobbiesNavBar />
       {/* Container principal avec du padding top pour ne pas passer sous la nav */}
       <div>

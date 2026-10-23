@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { KineticTitle, TiltPrint } from "./PrintMotion";
 import { useLanguage } from "./LanguageProvider";
 import { chapters, milestones, team, testers } from "@/content/renblood";
 import source from "@/content/renblood-source.json";
@@ -14,15 +16,14 @@ const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u0
 export default function RenbloodProject({ personal = false }: { personal?: boolean }) {
   const { lang } = useLanguage();
   const fr = lang === "fr";
+  const reduced = useReducedMotion();
   const [query, setQuery] = useState("");
   const [expandAll, setExpandAll] = useState(false);
   const ordered = (personal ? ["vision", "monde", "interfaces", "systemes", "architecture", "methode"] : ["vision", "architecture", "interfaces", "systemes", "methode", "monde"]).map(id => chapters.find(chapter => chapter.id === id)!);
   const results = source.filter(page => normalize(page.text + pageTitles[page.page - 1]).includes(normalize(query)));
   const other = personal ? "/pro/realisations/renblood-ecosystem" : "/hobbies/renblood";
-  return <article className={`${styles.project} ${personal ? styles.personal : ""}`}>
+  return <article id="top" className={`${styles.project} ${personal ? styles.personal : ""}`}>
     <header className={styles.hero}>
-      <Image src="/renblood/village.webp" alt={fr ? "Vue du village de Renblood dans Minecraft, entre toits de bois et feuillage rouge" : "Renblood village in Minecraft, with wooden rooftops and red foliage"} fill priority sizes="100vw" className={styles.heroImage} />
-      <div className={styles.heroShade} />
       <div className={styles.heroContent}>
         <Link className={styles.breadcrumb} href={personal ? "/hobbies/projets" : "/pro/realisations"}>← {fr ? personal ? "Projets personnels" : "Réalisations" : personal ? "Personal projects" : "Selected work"}</Link>
         <nav className={styles.viewSwitch} aria-label={fr ? "Choisir une lecture de Renblood" : "Choose a Renblood perspective"}>
@@ -30,11 +31,11 @@ export default function RenbloodProject({ personal = false }: { personal?: boole
           <Link className={!personal ? styles.activeView : ""} href="/pro/realisations/renblood-ecosystem"><span>02</span>{fr ? "Architecture & développement" : "Architecture & development"}</Link>
         </nav>
         <p className={styles.eyebrow}>{fr ? personal ? "Un monde collectif · Depuis 2021" : "Étude de projet · Développement & game design" : personal ? "A shared world · Since 2021" : "Case study · Development & game design"}</p>
-        <h1>Renblood<span>{fr ? personal ? "Un royaume.\nNos histoires." : "Tout un monde\nà connecter." : personal ? "One kingdom.\nOur stories." : "A whole world\nto connect."}</span></h1>
+        <KineticTitle lines={personal ? ["RENBLOOD."] : fr ? ["UN MONDE.", "CONNECTÉ."] : ["A WORLD.", "CONNECTED."]} />
         <p className={styles.heroIntro}>{fr ? personal ? "D’une aventure entre amis à un univers médiéval-fantastique : construire, incarner un personnage et écrire la suite ensemble." : "Relier Minecraft, une application web et des systèmes de jeu sur mesure pour donner vie à un serveur semi-RP." : personal ? "From an adventure with friends to a medieval-fantasy world: build, play a character and write the next chapter together." : "Connecting Minecraft, a web application and custom gameplay systems to bring a semi-roleplay server to life."}</p>
         <a className={styles.heroLink} href="#vision">{fr ? personal ? "Entrer dans le royaume" : "Voir mon rôle dans le projet" : personal ? "Enter the kingdom" : "See my role in the project"} <span>↓</span></a>
       </div>
-      <span className={styles.imageCaption}>{fr ? "Dans le royaume de Renblood" : "Inside the kingdom of Renblood"} / Minecraft</span>
+      <TiltPrint className={styles.heroVisual}><Image src="/renblood/village.webp" alt={fr ? "Le village de Renblood, entre toits de bois et feuillage rouge" : "Renblood village, with wooden rooftops and red foliage"} fill priority sizes={personal ? "100vw" : "(max-width:800px) 100vw, 45vw"} className={styles.heroImage} /><span className={styles.imageCaption}>RENBLOOD / {fr ? "Le monde prend forme." : "A world taking shape."}</span></TiltPrint>
     </header>
 
     <nav className={styles.contents} aria-label={fr ? "Sommaire du projet" : "Project contents"}>
@@ -47,7 +48,7 @@ export default function RenbloodProject({ personal = false }: { personal?: boole
     </div>
 
     <div className={styles.reading}>
-      {ordered.map((chapter, index) => <section id={chapter.id} key={chapter.id} className={styles.chapter}>
+      {ordered.map((chapter, index) => <motion.section initial={false} whileInView={reduced ? undefined : { opacity: [0.6,1], y: [20,0] }} viewport={{ once:true, amount:0.1 }} transition={{ duration:0.55 }} id={chapter.id} key={chapter.id} className={styles.chapter}>
         <div className={styles.chapterLabel}><span>{String(index + 1).padStart(2, "0")}</span><p>{fr ? chapter.id === "vision" ? personal ? "L’aventure" : "Contexte & rôle" : chapter.id === "architecture" ? "Conception technique" : chapter.id === "monde" ? "World building" : chapter.id === "interfaces" ? "Expérience joueur" : chapter.id === "systemes" ? "Systèmes de jeu" : "Méthode & apprentissages" : chapter.id === "vision" ? "Context & role" : chapter.id === "architecture" ? "Technical design" : chapter.id === "monde" ? "World building" : chapter.id === "interfaces" ? "Player experience" : chapter.id === "systemes" ? "Gameplay systems" : "Method & learning"}</p></div>
         <div className={styles.chapterBody}>
           <h2>{fr ? chapter.title : chapter.enTitle}</h2>
@@ -63,7 +64,7 @@ export default function RenbloodProject({ personal = false }: { personal?: boole
           </figure>}
           {chapter.id === "monde" && <figure className={styles.worldImage}><Image src="/renblood/village.webp" alt={fr ? "Les constructions du village de Renblood" : "Buildings in Renblood village"} width={2560} height={1369} sizes="(max-width: 800px) 100vw, 850px" /><figcaption>{fr ? "Un décor construit pour accueillir les histoires des joueurs." : "A setting built for players’ stories."}</figcaption></figure>}
         </div>
-      </section>)}
+      </motion.section>)}
     </div>
 
     <section id="histoire" className={styles.history}>
