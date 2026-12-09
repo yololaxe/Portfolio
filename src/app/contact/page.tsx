@@ -5,6 +5,7 @@ import Link from "next/link";
 import SpaceHeader from "@/components/SpaceHeader";
 import { KineticTitle } from "@/components/PrintMotion";
 import { useLanguage } from "@/components/LanguageProvider";
+import ProfileLinks from "@/components/ProfileLinks";
 
 const email = "amoragny@gmail.com";
 export default function Contact() {
@@ -36,7 +37,7 @@ export default function Contact() {
       <label htmlFor="contact-message">{fr ? "Votre message" : "Your message"}</label><textarea id="contact-message" name="message" rows={7} required maxLength={6000} value={message} onChange={event => setMessage(event.target.value)} placeholder={fr ? "Votre besoin, vos délais, votre budget si vous le connaissez…" : "Your requirements, timeline and budget if known…"} />
       <p className="contact-help">{fr ? "Ce formulaire prépare un e-mail dans votre messagerie. Vous validez vous-même son envoi." : "This form prepares an email in your email app. You review and send it yourself."}</p>
       <div className="contact-actions"><button type="submit">{fr ? "Ouvrir ma messagerie" : "Open my email app"} ↗</button><a href={gmail} target="_blank" rel="noreferrer">{fr ? "Ouvrir dans Gmail" : "Open in Gmail"} ↗</a></div>
-    </form><aside className="contact-details"><h2>{fr ? "Contact direct" : "Direct contact"}</h2><a className="contact-email" href={`mailto:${email}`}>{email}</a><button type="button" onClick={copy}>{fr ? "Copier l’adresse" : "Copy address"} ↗</button><div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/alban-moragny-758714291/" target="_blank" rel="noreferrer">Alban Moragny ↗</a></div><div><h3>{fr ? "De l’idée au devis" : "From idea to quote"}</h3><p>{fr ? "Prestations proposées via micro-entreprise. Un premier échange permet de définir le besoin, estimer la charge et établir un devis." : "Services offered through a sole proprietorship. An initial discussion helps define your needs, estimate the workload and prepare a quote."}</p></div><div><h3>{fr ? "Explorer le portfolio" : "Explore the portfolio"}</h3><Link href="/pro">{fr ? "Espace professionnel" : "Professional portfolio"} →</Link><Link href="/hobbies">{fr ? "Espace personnel" : "Personal world"} →</Link></div></aside></div>
+    </form><aside className="contact-details"><h2>{fr ? "Contact direct" : "Direct contact"}</h2><a className="contact-email" href={`mailto:${email}`}>{email}</a><button type="button" onClick={copy}>{fr ? "Copier l’adresse" : "Copy address"} ↗</button><div><ProfileLinks /></div><div><h3>{fr ? "De l’idée au devis" : "From idea to quote"}</h3><p>{fr ? "Prestations proposées via micro-entreprise. Un premier échange permet de définir le besoin, estimer la charge et établir un devis." : "Services offered through a sole proprietorship. An initial discussion helps define your needs, estimate the workload and prepare a quote."}</p></div><div><h3>{fr ? "Explorer le portfolio" : "Explore the portfolio"}</h3><Link href="/pro">{fr ? "Espace professionnel" : "Professional portfolio"} →</Link><Link href="/hobbies">{fr ? "Espace personnel" : "Personal world"} →</Link></div></aside></div>
     <p role="status" aria-live="polite" className="contact-status">{status}</p>
   </div></>;
 }

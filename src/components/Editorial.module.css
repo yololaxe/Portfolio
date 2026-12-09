@@ -51,8 +51,8 @@
 .about h2 { font-size:clamp(32px,4vw,50px); letter-spacing:-.06em; line-height:1.1; margin-top:20px; }
 .aboutCopy { font-size:22px; line-height:1.5; letter-spacing:-.03em; }
 .aboutCopy p+p { font-size:15px; line-height:1.8; margin-top:22px; color:#626257; letter-spacing:0; }
-.textLinks { display:flex; flex-wrap:wrap; gap:25px; margin-top:26px; font-size:13px; }
-.textLinks a { border-bottom:1px solid; padding-bottom:5px; }
+.textLinks { display:flex; flex-wrap:wrap; align-items:center; gap:25px; margin-top:26px; font-size:13px; }
+.textLinks > a { border-bottom:1px solid; padding-bottom:5px; }
 .timeline { margin-top:35px; }
 .timeline details { border-bottom:1px solid #22231e40; }
 .timeline summary { display:grid; grid-template-columns:145px 1fr 24px; gap:25px; padding:22px 0; cursor:pointer; list-style:none; align-items:baseline; }

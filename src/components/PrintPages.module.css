@@ -88,6 +88,7 @@
 .coverTitle { margin:50px 0 35px; }
 .coverTitle .title { font-size:clamp(58px,10.5vw,146px); margin:0; }
 .coverCaption { font:italic 21px Georgia,serif; margin:25px 0 0; }
+.coverProfiles { margin-top:20px; }
 .doors { display:grid; grid-template-columns:1fr 1fr; border-block:1px solid var(--ink); margin-top:auto; }
 .door { padding:30px; display:grid; grid-template-columns:1fr 75px; gap:20px; position:relative; transition:background .35s,color .35s; overflow:hidden; }
 .door:first-child { border-right:1px solid var(--ink); }

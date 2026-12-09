@@ -1,0 +1,34 @@
+.links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1.2 var(--font-geist-sans), Arial, sans-serif;
+}
+
+.links > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+}
+
+.compact {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.compact > a {
+  padding: 0;
+  border-color: transparent;
+}
+
+.links > a:hover,
+.links > a:focus-visible {
+  color: var(--accent, var(--nav-accent, #b94127));
+  border-color: currentColor;
+}
